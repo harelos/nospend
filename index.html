@@ -12,7 +12,7 @@
 body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;min-height:100vh;min-height:100dvh}
 .wrap{max-width:440px;margin:0 auto;padding:24px 20px 44px}
 .mono{font-family:'Space Mono',monospace;font-variant-numeric:tabular-nums}
-.eyebrow{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.eyebrow{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 h1{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .card{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:18px}
 .btn{display:block;width:100%;padding:15px;border:none;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;cursor:pointer}
@@ -21,24 +21,33 @@ h1{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .btn-ghost{background:var(--p2);color:var(--ink);border:1px solid var(--line)}
 input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:15px;outline:none}
 input:focus{border-color:var(--acc)}
-label{display:block;font-size:12px;color:var(--mut);margin:15px 0 6px;font-weight:500}
+label{display:block;font-size:13px;color:var(--mut);margin:15px 0 6px;font-weight:500}
 .lenrow{display:flex;gap:8px}
 .lenbtn{flex:1;padding:13px 4px;background:var(--p1);border:1px solid var(--line);border-radius:10px;color:var(--mut);font-family:'Space Mono',monospace;font-size:13px;cursor:pointer}
 .lenbtn.sel{border-color:var(--acc);color:var(--acc)}
 .odo{font-family:'Space Mono',monospace;font-variant-numeric:tabular-nums;font-size:50px;font-weight:700;color:var(--acc);letter-spacing:-.03em;line-height:1}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
-.dot{aspect-ratio:1;border-radius:7px;background:var(--p2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--dim)}
+.dot{aspect-ratio:1;border-radius:7px;background:var(--p2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:13px;color:var(--dim)}
 .dot.saved{background:var(--acc);border-color:var(--acc);color:#101318;font-weight:700}
 .dot.spent{background:transparent;border-color:var(--red);color:var(--red)}
 .dot.today{outline:2px solid var(--ink);outline-offset:1px}
-.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--p2);border:1px solid var(--acc);color:var(--acc);padding:10px 20px;border-radius:10px;font-family:'Space Mono',monospace;font-size:12px;z-index:200}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--p2);border:1px solid var(--acc);color:var(--acc);padding:10px 20px;border-radius:10px;font-family:'Space Mono',monospace;font-size:13px;z-index:200}
 .hidden{display:none!important}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
 .stat b{font-family:'Space Mono',monospace;font-size:22px;color:var(--ink);display:block}
-.stat span{font-size:9px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-family:'Space Mono',monospace}
+.stat span{font-size:13px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-family:'Space Mono',monospace}
+
+/* TBG 19.12: tap targets >= 44px */
+.gopro{min-height:44px;min-width:44px;padding:0 14px!important;display:inline-flex;align-items:center;justify-content:center}
+button[onclick^="toggleSettings"],button[onclick^="showSummary"]{min-height:44px;padding:0 6px!important}
+.chip{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gk-foot a{display:inline-flex;align-items:center;min-height:44px}
+input[type=range]{min-height:32px}
 </style>
 <link rel="manifest" href="manifest.json">
+<script>window.TBG_CONFIG={"app": "NoSpend", "pkg": "com.tigerbrandsglobal.nospend", "prefix": "tbg_nospend", "review": false, "accent": "#3ECF8E", "bg": "#101318", "ink": "#EDF1F5", "ga4": "", "ackUrl": "", "askAfterWins": 3};</script>
+<script src="tbg.js"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
 </head>
 <body>
@@ -65,7 +74,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:15px 0 6px;font-weigh
 <div id="home" class="hidden">
   <div style="display:flex;justify-content:space-between;align-items:baseline">
     <div class="eyebrow">NOSPEND</div>
-    <button onclick="resetAll()" style="background:none;border:none;color:var(--dim);font-size:11px;cursor:pointer;font-family:'Space Mono',monospace">RESET</button>
+    <button onclick="resetAll()" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;font-family:'Space Mono',monospace">RESET</button>
   </div>
   <h1 style="margin:8px 0 14px">Day <span id="h-day" style="color:var(--acc)">1</span> of <span id="h-len">14</span></h1>
 
@@ -98,7 +107,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:15px 0 6px;font-weigh
 
   <div class="card hidden" style="margin-top:14px;text-align:center;border-color:var(--acc)" id="complete">
     <div style="font-size:19px;font-weight:700;color:var(--acc)">Challenge complete.</div>
-    <div class="mono" style="color:var(--mut);font-size:12px;margin:6px 0 14px" id="c-summary"></div>
+    <div class="mono" style="color:var(--mut);font-size:13px;margin:6px 0 14px" id="c-summary"></div>
     <button class="btn btn-acc" onclick="restart()">Run it again — longer</button>
   </div>
 </div>
@@ -159,7 +168,7 @@ function show(){
 function logDay(spent){
   S.days[today()]=spent?'spent':'saved';
   store.set('state',S);show();
-  toast(spent?'LOGGED — TOMORROW IS A NEW DAY':'+$'+S.daily.toFixed(0)+' KEPT · CLEAN DAY');if(!spent&&typeof GK!=='undefined')GK.win();
+  toast(spent?'LOGGED — TOMORROW IS A NEW DAY':'+$'+S.daily.toFixed(0)+' KEPT · CLEAN DAY');if(!spent&&typeof GK!=='undefined')GK.win();if(window.TBG)TBG.primary('day_logged',{clean:spent?0:1});
 }
 function restart(){try{localStorage.removeItem('ns_state')}catch(e){};S=null;document.getElementById('home').classList.add('hidden');document.getElementById('complete').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}
 function resetAll(){if(!confirm('Delete this challenge and start over?'))return;restart()}
@@ -167,7 +176,7 @@ function toast(msg){const t=document.createElement('div');t.className='toast';t.
 load();
 </script>
 <script>
-const GK_CONFIG={app:'NoSpend',pkg:'com.tigerbrands.nospend',accent:'#3ECF8E',bg:'#101318',ink:'#EDF1F5',
+const GK_CONFIG={app:'NoSpend',pkg:'com.tigerbrandsglobal.nospend',accent:'#3ECF8E',bg:'#101318',ink:'#EDF1F5',
   onboard:[{h:'The leak, plugged.',p:'Takeout, impulse buys, little leaks. Every clean day adds what you would have leaked to your Money Kept counter.'},{h:'One question a day',p:'Did you spend on non-essentials today? Answer honestly. The grid fills green, the number grows.'}],askAfterWins:3};
 const GK={
   s:{get(k,d){try{const v=localStorage.getItem('gk_'+GK_CONFIG.app+'_'+k);return v!==null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('gk_'+GK_CONFIG.app+'_'+k,JSON.stringify(v))}catch(e){}}},
@@ -181,7 +190,7 @@ const GK={
 .gk-dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
 .gk-dot{width:7px;height:7px;border-radius:50%;background:${c.ink};opacity:.25}
 .gk-dot.on{background:${c.accent};opacity:1}
-.gk-foot{text-align:center;padding:22px 0 6px;font-family:monospace;font-size:10.5px;letter-spacing:.08em}
+.gk-foot{text-align:center;padding:22px 0 6px;font-family:monospace;font-size:13px;letter-spacing:.08em}
 .gk-foot a{color:${c.accent};text-decoration:none;opacity:.85}`;
     document.head.appendChild(st)},
   onboard(){if(GK.s.get('onboarded',false))return;
@@ -195,7 +204,7 @@ const GK={
     if(state==='done'||state==='never')return;
     const threshold=state==='later'?GK.s.get('nextAsk',999):GK_CONFIG.askAfterWins;
     if(wins>=threshold)setTimeout(()=>GK.gate(wins),900)},
-  gate(wins){const ov=document.createElement('div');ov.className='gk-ov';
+  gate(wins){if(window.TBG)TBG.track('review_prompt_shown',{wins:wins});const ov=document.createElement('div');ov.className='gk-ov';
     ov.innerHTML=`<div class="gk-card"><div class="gk-h">Is ${GK_CONFIG.app} actually helping you?</div><div class="gk-p">Honest answer — it decides what I build next.</div><button class="gk-btn" id="gk-yes">Yes, it's working</button><button class="gk-ghost" id="gk-no">Not really</button></div>`;
     document.body.appendChild(ov);
     ov.querySelector('#gk-yes').onclick=()=>{
