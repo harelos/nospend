@@ -1,11 +1,11 @@
 {
-  "name": "NoSpend",
+  "name": "NoSpend: No-Buy 2027",
   "short_name": "NoSpend",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101318",
-  "theme_color": "#101318",
+  "background_color": "#0F1419",
+  "theme_color": "#0F1419",
   "icons": [
     {
       "src": "icon-512.png",

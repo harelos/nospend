@@ -3,40 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101318">
-<title>NoSpend — Keep your money.</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0F1419">
+<meta name="color-scheme" content="dark">
+<title>NoSpend: No-Buy 2027 Challenge</title>
+<meta name="description" content="Log every impulse you resist and watch real cash add up. No-Buy January, 7-Day Impulse Reset or the 2027 No-Buy Year. Private, on your phone, no bank link.">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#101318;--p1:#171B22;--p2:#1D222B;--line:#262C37;--ink:#EDF1F5;--mut:#8B95A3;--dim:#5C6572;--acc:#3ECF8E;--red:#E0685E}
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format('woff2');font-weight:400 800;font-display:swap}
+:root{--bg:#0F1419;--card:#182026;--card2:#1F2930;--line:#26323A;--ink:#EEF2F4;--mut:#9AA7B0;--dim:#6E7C86;--em:#10B981;--em2:#34D399;--emk:#05271D;--coral:#E8836F;--amber:#E5B869;--sh:0 1px 0 rgba(255,255,255,.03) inset}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;min-height:100vh;min-height:100dvh}
-.wrap{max-width:440px;margin:0 auto;padding:24px 20px 44px}
-.mono{font-family:'Space Mono',monospace;font-variant-numeric:tabular-nums}
-.eyebrow{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-h1{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.card{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:18px}
-.btn{display:block;width:100%;padding:15px;border:none;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn-acc{background:var(--acc);color:#101318;font-weight:700}
-.btn-ghost{background:var(--p2);color:var(--ink);border:1px solid var(--line)}
-input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:15px;outline:none}
-input:focus{border-color:var(--acc)}
-label{display:block;font-size:13px;color:var(--mut);margin:15px 0 6px;font-weight:500}
-.lenrow{display:flex;gap:8px}
-.lenbtn{flex:1;padding:13px 4px;background:var(--p1);border:1px solid var(--line);border-radius:10px;color:var(--mut);font-family:'Space Mono',monospace;font-size:13px;cursor:pointer}
-.lenbtn.sel{border-color:var(--acc);color:var(--acc)}
-.odo{font-family:'Space Mono',monospace;font-variant-numeric:tabular-nums;font-size:50px;font-weight:700;color:var(--acc);letter-spacing:-.03em;line-height:1}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
-.dot{aspect-ratio:1;border-radius:7px;background:var(--p2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:13px;color:var(--dim)}
-.dot.saved{background:var(--acc);border-color:var(--acc);color:#101318;font-weight:700}
-.dot.spent{background:transparent;border-color:var(--red);color:var(--red)}
-.dot.today{outline:2px solid var(--ink);outline-offset:1px}
-.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--p2);border:1px solid var(--acc);color:var(--acc);padding:10px 20px;border-radius:10px;font-family:'Space Mono',monospace;font-size:13px;z-index:200}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100dvh;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.wrap{max-width:460px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom))}
 .hidden{display:none!important}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
-.stat b{font-family:'Space Mono',monospace;font-size:22px;color:var(--ink);display:block}
-.stat span{font-size:13px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-family:'Space Mono',monospace}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+p.lead{color:var(--mut);font-size:16px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:14px 18px;border:none;border-radius:14px;font:700 16px/1.2 Inter,system-ui,sans-serif;cursor:pointer;color:var(--ink);background:var(--card2)}
+.btn:active{transform:scale(.985)}
+.btn-em{background:var(--em);color:var(--emk)}
+.btn-line{background:transparent;border:1.5px solid var(--line)}
+.btn-text{background:none;min-height:44px;color:var(--mut);font-weight:600}
+.row{display:flex;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center}
+.chip.sel.red{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.chip.sel.green{border-color:var(--em);background:color-mix(in srgb,var(--em) 14%,transparent)}
+input[type=text],input[type=number]{width:100%;min-height:52px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font:500 17px Inter,system-ui,sans-serif;outline:none}
+input:focus{border-color:var(--em)}
+label.l{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:16px 0 8px}
+/* onboarding */
+.preset{display:block;width:100%;text-align:left;margin-top:12px;padding:16px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit}
+.preset.sel{border-color:var(--em);box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 20%,transparent)}
+.preset b{display:block;font-size:18px;font-weight:700}
+.preset span{display:block;font-size:15px;color:var(--mut);margin-top:3px}
+.steps{display:flex;gap:6px;margin:14px 0 18px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--em)}
+/* home */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hero{margin-top:14px;text-align:center;padding:22px 18px 18px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--em) 16%,var(--card)) 0%,var(--card) 62%)}
+.hero .big{font-size:58px;line-height:1.05;font-weight:800;letter-spacing:-.035em;color:var(--em2);margin-top:6px}
+.hero .sub{color:var(--mut);font-size:15px;margin-top:6px}
+.hero.pop .big{animation:pop .7s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+.tools .btn{font-size:15px;white-space:nowrap;padding:12px 10px;gap:8px}
+.resist{margin-top:14px;min-height:64px;font-size:18px;border-radius:16px;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--em) 70%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.stat span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.check h2{margin:4px 0 12px}
+.check.late{border-color:var(--amber)}
+.goal .bar{height:12px;border-radius:12px;background:var(--card2);overflow:hidden;margin:10px 0 6px}
+.goal .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--em2));border-radius:12px;transition:width .7s ease}
+.pro{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--em) 16%,transparent);color:var(--em2);font-size:13px;font-weight:700}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal .h{font-size:13px;color:var(--dim);text-align:center;font-weight:600;padding-bottom:2px}
+.cal .d{aspect-ratio:1;min-height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--dim);background:var(--card2)}
+.cal .d.in{color:var(--mut)}
+.cal .d.g{background:var(--em);color:var(--emk)}
+.cal .d.r{background:color-mix(in srgb,var(--coral) 22%,transparent);color:var(--coral);border:1.5px solid var(--coral)}
+.cal .d.t{outline:2px solid var(--ink);outline-offset:1px}
+.cal .d.x{background:transparent}
+.legend{display:flex;gap:16px;margin-top:12px;color:var(--mut);font-size:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.year{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.mini{background:var(--card2);border-radius:12px;padding:8px}.mini b{font-size:13px;color:var(--mut)}
+.mini .g7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px}.mini .g7 i{aspect-ratio:1;border-radius:2px;background:var(--line)}.mini .g7 i.g{background:var(--em)}.mini .g7 i.r{background:var(--coral)}.mini .g7 i.x{background:transparent}
+.mnav{display:flex;align-items:center;justify-content:space-between}
+/* vault */
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .a{margin-left:auto;font-weight:800;color:var(--em2);font-size:17px}
+.item .w{font-size:16px;font-weight:600}.item .s{font-size:13px;color:var(--mut)}
+.cat{margin-top:10px}.cat .n{display:flex;justify-content:space-between;font-size:15px}.cat .bar{height:10px;border-radius:10px;background:var(--card2);margin-top:6px;overflow:hidden}.cat .bar i{display:block;height:100%;background:var(--coral);border-radius:10px}
+.locked{position:relative}.locked>.blur{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}
+.locked .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:50}
+.nav .in{display:flex;gap:6px;max-width:460px;width:100%}
+.nav button{flex:1;min-height:52px;border:none;background:none;color:var(--mut);font:600 14px Inter,system-ui,sans-serif;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.nav button.on{color:var(--em2);background:color-mix(in srgb,var(--em) 10%,transparent)}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(4,8,10,.6);z-index:300;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:460px;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .x{float:right}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:500;background:var(--card2);border:1px solid var(--em);color:var(--ink);padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.plus{position:fixed;left:50%;top:180px;transform:translateX(-50%);z-index:400;font-size:34px;font-weight:800;color:var(--em2);pointer-events:none;animation:rise 1s ease forwards}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 /* TBG 19.12: tap targets >= 44px */
 .gopro{min-height:44px;min-width:44px;padding:0 14px!important;display:inline-flex;align-items:center;justify-content:center}
@@ -46,154 +105,406 @@ button[onclick^="toggleSettings"],button[onclick^="showSummary"]{min-height:44px
 input[type=range]{min-height:32px}
 </style>
 <link rel="manifest" href="manifest.json">
-<script>window.TBG_CONFIG={"app": "NoSpend", "pkg": "com.tigerbrandsglobal.nospend", "prefix": "tbg_nospend", "review": false, "accent": "#3ECF8E", "bg": "#101318", "ink": "#EDF1F5", "ga4": "", "ackUrl": "", "askAfterWins": 3};</script>
+<script>window.TBG_CONFIG={"app": "NoSpend", "pkg": "com.tigerbrandsglobal.nospend", "prefix": "tbg_nospend", "review": false, "accent": "#10B981", "bg": "#0F1419", "ink": "#EEF2F4", "ga4": "", "ackUrl": "", "askAfterWins": 3};</script>
 <script src="tbg.js"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
 </head>
 <body>
 <div class="wrap">
 
-<!-- SETUP -->
-<div id="setup">
-  <div class="eyebrow">NOSPEND / SETUP</div>
-  <h1 style="margin:10px 0 6px">The no-spend<br>challenge.</h1>
-  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:6px">Every day you don't spend on non-essentials, watch the money you kept stack up. Groceries, rent, bills don't count — this is about the leaks.</p>
-  <label>Challenge length</label>
-  <div class="lenrow">
-    <button class="lenbtn" data-l="7" onclick="pickLen(this,7)">7 days</button>
-    <button class="lenbtn sel" data-l="14" onclick="pickLen(this,14)">14 days</button>
-    <button class="lenbtn" data-l="30" onclick="pickLen(this,30)">30 days</button>
+<!-- ONBOARDING -->
+<section id="onb" class="hidden">
+  <div class="eyebrow">NoSpend</div>
+  <div class="steps"><i id="st1" class="on"></i><i id="st2"></i><i id="st3"></i></div>
+  <div id="o1">
+    <h1>Pick your challenge</h1>
+    <p class="lead">One tap to start. You can change it later.</p>
+    <button class="preset sel" data-p="jan"><b>No-Buy January</b><span id="pjan">31 days. Start the year with money in the bank.</span></button>
+    <button class="preset" data-p="reset7"><b>7-Day Impulse Reset</b><span>One week. Break the late-night checkout habit.</span></button>
+    <button class="preset" data-p="year"><b>2027 No-Buy Year</b><span id="pyear">The full year. Essentials only, everything else waits.</span></button>
+    <div style="height:18px"></div>
+    <button class="btn btn-em" data-act="o-next">Next</button>
   </div>
-  <label>On a normal day, I leak about ($ on takeout, impulse buys, etc.)</label>
-  <input id="s-daily" type="number" inputmode="decimal" placeholder="15">
-  <div style="height:20px"></div>
-  <button class="btn btn-acc" onclick="startCh()">Start Day 1 →</button>
-</div>
+  <div id="o2" class="hidden">
+    <h1>Your Red List</h1>
+    <p class="lead">Pick up to 3 impulse traps you're banning.</p>
+    <div class="chips" id="redChips" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:10px"><input type="text" id="redOwn" placeholder="Add your own" maxlength="28"><button class="btn btn-line" style="width:auto;min-width:72px" data-act="red-add">Add</button></div>
+    <h2 style="margin-top:22px">Your Green List</h2>
+    <p class="lead">Essentials that never count against you.</p>
+    <div class="chips" id="greenChips" style="margin-top:12px"></div>
+    <div style="height:18px"></div>
+    <button class="btn btn-em" data-act="o-next2">Next</button>
+    <button class="btn btn-text" data-act="o-back">Back</button>
+  </div>
+  <div id="o3" class="hidden">
+    <h1>On a normal day, how much leaks?</h1>
+    <p class="lead">Takeout, one more cart, the coffee run. A rough guess is fine: every green day adds it to "kept".</p>
+    <label class="l" for="daily">About this much a day ($)</label>
+    <input type="number" id="daily" inputmode="decimal" min="1" max="500" value="15">
+    <div style="height:18px"></div>
+    <button class="btn btn-em" data-act="start">Start my challenge</button>
+    <button class="btn btn-text" data-act="o-back2">Back</button>
+  </div>
+</section>
 
 <!-- HOME -->
-<div id="home" class="hidden">
-  <div style="display:flex;justify-content:space-between;align-items:baseline">
-    <div class="eyebrow">NOSPEND</div>
-    <button onclick="resetAll()" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;font-family:'Space Mono',monospace">RESET</button>
-  </div>
-  <h1 style="margin:8px 0 14px">Day <span id="h-day" style="color:var(--acc)">1</span> of <span id="h-len">14</span></h1>
-
-  <div class="card" style="text-align:center">
-    <div class="eyebrow" style="color:var(--mut)">MONEY YOU KEPT</div>
-    <div class="odo" style="margin-top:10px" id="t-saved">$0</div>
+<section id="home" class="hidden">
+  <div class="top">
+    <div><div class="eyebrow" id="chName">No-Buy January</div><h1 class="num" id="chDay" style="font-size:24px;margin-top:2px">Day 1 of 31</h1></div>
+    <button class="icon" aria-label="Settings" data-act="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
 
-  <div class="row2" style="margin-top:10px">
-    <div class="stat"><b id="st-streak" style="color:var(--acc)">0</b><span>clean streak</span></div>
-    <div class="stat"><b id="st-clean">0</b><span>clean days</span></div>
+  <div id="tab-today">
+    <div class="card hero" id="hero">
+      <div class="eyebrow">Total cash saved</div>
+      <div class="big num" id="total">$0</div>
+      <div class="sub num" id="totalSub">Resist one impulse and watch this climb.</div>
+    </div>
+    <button class="btn btn-em resist" data-act="resist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>I Resisted an Impulse</button>
+    <div class="stats">
+      <div class="stat"><b class="num" id="sStreak" style="color:var(--em2)">0</b><span>green streak</span></div>
+      <div class="stat"><b class="num" id="sGreen">0</b><span>green days</span></div>
+      <div class="stat"><b class="num" id="sResist">0</b><span>resisted</span></div>
+    </div>
+    <div class="card check" id="checkCard" style="margin-top:12px">
+      <div class="eyebrow" id="checkEy">Today</div>
+      <h2 id="checkQ">Did you stay green today?</h2>
+      <div class="row"><button class="btn btn-em" data-act="green">Yes, green</button><button class="btn btn-line" data-act="slip">I slipped</button></div>
+    </div>
+    <div class="card hidden" id="doneCard" style="margin-top:12px">
+      <div class="eyebrow">Today</div>
+      <h2 id="doneT" style="margin-top:4px">Logged. See you tomorrow.</h2>
+    </div>
+    <div class="card hidden" id="waitCard" style="margin-top:12px">
+      <div class="eyebrow">Warm-up</div>
+      <h2 style="margin-top:4px" id="waitT">Your challenge starts Jan 1</h2>
+      <p class="lead" style="font-size:15px">Log every impulse you resist until then. It all counts.</p>
+    </div>
+    <div class="card goal" id="goalCard" style="margin-top:12px"></div>
+    <div class="row tools" style="margin-top:12px">
+      <button class="btn btn-line" data-act="share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg>Share</button>
+      <button class="btn btn-line" data-act="remind"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"/></svg>9 PM reminder</button>
+    </div>
   </div>
 
-  <!-- Today check-in -->
-  <div class="card" style="margin-top:10px" id="checkin">
-    <div class="eyebrow" style="color:var(--mut)">TODAY</div>
-    <p style="font-size:16px;font-weight:500;margin:8px 0 14px">Did you spend on non-essentials today?</p>
-    <button class="btn btn-acc" onclick="logDay(false)">No — I kept my money</button>
-    <div style="height:8px"></div>
-    <button class="btn btn-ghost" onclick="logDay(true)">Yes, I spent</button>
-  </div>
-  <div class="card hidden" style="margin-top:10px;text-align:center" id="donetoday">
-    <div style="color:var(--mut);font-size:14px">Today is logged. Come back tomorrow.</div>
+  <div id="tab-cal" class="hidden">
+    <div class="card" style="margin-top:14px">
+      <div class="mnav"><button class="icon" aria-label="Previous month" data-act="m-prev">‹</button><h2 id="mTitle" class="num">January 2027</h2><button class="icon" aria-label="Next month" data-act="m-next">›</button></div>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span><i style="background:var(--em)"></i>Green</span><span><i style="background:var(--coral)"></i>Slip</span><span><i style="background:var(--card2);outline:1px solid var(--line)"></i>Not logged</span></div>
+    </div>
+    <div class="card" style="margin-top:12px" id="yearCard"></div>
   </div>
 
-  <div style="margin-top:16px">
-    <div class="eyebrow" style="margin-bottom:2px">THE GRID</div>
-    <div class="grid" id="grid"></div>
+  <div id="tab-vault" class="hidden">
+    <div class="card" style="margin-top:14px">
+      <div class="top"><h2>Resisted impulses</h2><span class="eyebrow num" id="vCount"></span></div>
+      <div id="vList" style="margin-top:6px"></div>
+    </div>
+    <div class="card" style="margin-top:12px" id="catCard"></div>
+    <div class="card" style="margin-top:12px" id="backupCard"></div>
   </div>
-
-  <div class="card hidden" style="margin-top:14px;text-align:center;border-color:var(--acc)" id="complete">
-    <div style="font-size:19px;font-weight:700;color:var(--acc)">Challenge complete.</div>
-    <div class="mono" style="color:var(--mut);font-size:13px;margin:6px 0 14px" id="c-summary"></div>
-    <button class="btn btn-acc" onclick="restart()">Run it again — longer</button>
-  </div>
+</section>
 </div>
 
-</div>
+<nav class="nav hidden" id="nav"><div class="in">
+  <button class="on" data-tab="today">Today</button>
+  <button data-tab="cal">Calendar</button>
+  <button data-tab="vault">Vault</button>
+</div></nav>
+
 <script>
+(function(){'use strict';
+// ---------- storage (ns_ prefix kept from v1: zero data loss) ----------
 const store={m:{},get(k,d){try{const v=localStorage.getItem('ns_'+k);return v!==null?JSON.parse(v):d}catch(e){return k in this.m?this.m[k]:d}},set(k,v){try{localStorage.setItem('ns_'+k,JSON.stringify(v))}catch(e){this.m[k]=v}}};
-let S=null,len=14;
-function pickLen(el,l){if(l>=30&&typeof Billing!=='undefined'&&!Billing.isPro()){Billing.requirePro('length');return}document.querySelectorAll('.lenbtn').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');len=l}
-function today(){return new Date().toISOString().slice(0,10)}
-function load(){S=store.get('state',null);if(S){show()}else document.getElementById('setup').classList.remove('hidden')}
-function startCh(){
-  const daily=parseFloat(document.getElementById('s-daily').value)||10;
-  S={len,daily,start:today(),days:{}};store.set('state',S);show();
+const FREE_LOGS=5, PAYWALL_AT=3;
+const RED=['Takeout & delivery','Amazon at night','Coffee runs','Online shopping','Clothes & shoes','Alcohol & bars','Games & apps','Beauty buys'];
+const GREEN=['Rent','Groceries','Bills','Transport','Medicine','Kids'];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());   // LOCAL day (v1 used UTC)
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>key(new Date());
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const isPro=()=>typeof Billing!=='undefined'&&Billing.isPro();
+let S=null, IMP=store.get('impulses',[]), GOAL=store.get('goal',null), FL=store.get('flags',{}), month=null, pick={preset:'jan',red:[],green:['Rent','Groceries','Bills']};
+
+function presetDates(p,now){
+  const y=now.getFullYear(), m=now.getMonth();
+  if(p==='reset7')return {name:'7-Day Impulse Reset',start:key(now),len:7};
+  if(p==='year'){const yr=m===11&&now.getDate()>=1?y+1:y;const s=yr>y?new Date(yr,0,1):now;const e=new Date(yr,11,31);return {name:yr+' No-Buy Year',start:key(s),len:Math.round((e-s)/864e5)+1}}
+  // No-Buy January: in December it starts Jan 1; in January it runs to Jan 31; otherwise a 31-day No-Buy from today
+  if(m===11){return {name:'No-Buy January',start:key(new Date(y+1,0,1)),len:31}}
+  if(m===0){return {name:'No-Buy January',start:key(now),len:31-now.getDate()+1}}
+  return {name:'31-Day No-Buy',start:key(now),len:31};
 }
-function dayIndex(){
-  const ms=new Date(today())-new Date(S.start);
-  return Math.min(S.len,Math.floor(ms/86400000)+1);
-}
-function show(){
-  document.getElementById('setup').classList.add('hidden');
-  document.getElementById('home').classList.remove('hidden');
-  const di=dayIndex();
-  document.getElementById('h-day').textContent=di;
-  document.getElementById('h-len').textContent=S.len;
-  const clean=Object.values(S.days).filter(v=>v==='saved').length;
-  document.getElementById('t-saved').textContent='$'+(clean*S.daily).toFixed(0);
-  document.getElementById('st-clean').textContent=clean;
-  // streak
-  let streak=0,d=new Date();
-  if(!S.days[today()])d.setDate(d.getDate()-1);
-  while(S.days[d.toISOString().slice(0,10)]==='saved'){streak++;d.setDate(d.getDate()-1)}
-  document.getElementById('st-streak').textContent=streak;
-  // check-in visibility
-  const loggedToday=!!S.days[today()];
-  document.getElementById('checkin').classList.toggle('hidden',loggedToday);
-  document.getElementById('donetoday').classList.toggle('hidden',!loggedToday);
-  // grid
-  const g=document.getElementById('grid');g.innerHTML='';
-  for(let i=0;i<S.len;i++){
-    const d=new Date(S.start);d.setDate(d.getDate()+i);
-    const key=d.toISOString().slice(0,10);
-    const el=document.createElement('div');el.className='dot';el.textContent=i+1;
-    if(S.days[key]==='saved')el.classList.add('saved');
-    else if(S.days[key]==='spent')el.classList.add('spent');
-    if(key===today())el.classList.add('today');
-    g.appendChild(el);
+function migrate(){
+  const s=store.get('state',null);
+  if(!s)return null;
+  if(!s.v){ // v1: {len,daily,start,days}
+    s.v=2;s.preset='custom';s.name=(s.len||14)+'-Day No-Spend';s.red=s.red||[];s.green=s.green||[];
+    store.set('state',s);
   }
-  // complete?
-  const allLogged=Object.keys(S.days).length>=S.len;
-  const pastEnd=dayIndex()>=S.len&&loggedToday;
-  if(allLogged||(pastEnd&&loggedToday)){
-    document.getElementById('complete').classList.remove('hidden');
-    document.getElementById('checkin').classList.add('hidden');
-    document.getElementById('c-summary').textContent=clean+'/'+S.len+' clean days · $'+(clean*S.daily).toFixed(0)+' kept';
-  }
+  return s;
 }
+function dayNum(){const n=Math.floor((parse(today())-parse(S.start))/864e5)+1;return n}
+function cardName(){const y=parse(S.start).getFullYear();return (S.preset==='jan'||S.preset==='year')?'No-Buy '+y:S.name}
+function totals(){
+  const resisted=IMP.reduce((a,x)=>a+(+x.amt||0),0);
+  const green=Object.values(S.days).filter(v=>v==='saved').length;
+  return {resisted,green,kept:green*(+S.daily||0),total:resisted+green*(+S.daily||0)};
+}
+function streak(){let n=0,d=new Date();if(!S.days[today()])d=addDays(d,-1);while(S.days[key(d)]==='saved'){n++;d=addDays(d,-1)}return n}
+
+// ---------- onboarding ----------
+function chips(el,list,sel,cls,max){
+  el.innerHTML=list.map(x=>`<button class="chip ${cls}${sel.includes(x)?' sel':''}" data-chip="${x.replace(/"/g,'&quot;')}">${x.replace(/</g,'&lt;')}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('[data-chip]');if(!b)return;const v=b.dataset.chip;const i=sel.indexOf(v);
+    if(i>=0)sel.splice(i,1);else{if(max&&sel.length>=max){toast('Three is plenty. Tap one to swap it.');return}sel.push(v)}chips(el,list,sel,cls,max)};
+}
+function showOnb(){
+  $('#onb').classList.remove('hidden');$('#home').classList.add('hidden');$('#nav').classList.add('hidden');
+  const now=new Date();
+  const j=presetDates('jan',now);$('#pjan').textContent=now.getMonth()===11?'Starts Jan 1. Warm up now: every impulse you resist counts.':j.len+' days. Start the year with money in the bank.';
+  const yy=presetDates('year',now);$('#pyear').textContent=yy.name.slice(0,4)+', all of it. Essentials only, everything else waits.';
+  $$('.preset').forEach(b=>b.onclick=()=>{$$('.preset').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick.preset=b.dataset.p});
+  chips($('#redChips'),RED.concat(pick.red.filter(x=>!RED.includes(x))),pick.red,'red',3);
+  chips($('#greenChips'),GREEN,pick.green,'green',0);
+}
+function onbStep(n){['o1','o2','o3'].forEach((id,i)=>$('#'+id).classList.toggle('hidden',i!==n-1));['st1','st2','st3'].forEach((id,i)=>$('#'+id).classList.toggle('on',i<n));window.scrollTo(0,0)}
+function start(){
+  const p=presetDates(pick.preset,new Date());
+  const daily=Math.max(1,Math.min(500,parseFloat($('#daily').value)||15));
+  const prev=store.get('state',null);
+  if(prev&&prev.days&&Object.keys(prev.days).length){const past=store.get('past',[]);past.push(prev);store.set('past',past)} // an old challenge is kept, never deleted
+  S={v:2,preset:pick.preset,name:p.name,start:p.start,len:p.len,daily,days:{},red:pick.red.slice(0,3),green:pick.green.slice()};
+  store.set('state',S);TBG&&TBG.track('challenge_started',{preset:pick.preset,len:p.len});
+  showHome();
+}
+
+// ---------- home ----------
+function setTab(t){['today','cal','vault'].forEach(x=>$('#tab-'+x).classList.toggle('hidden',x!==t));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(t==='cal')renderCal();if(t==='vault')renderVault();window.scrollTo(0,0)}
+function showHome(){$('#onb').classList.add('hidden');$('#home').classList.remove('hidden');$('#nav').classList.remove('hidden');render()}
+function render(){
+  const n=dayNum(), t=totals(), pro=isPro();
+  $('#chName').textContent=S.name;
+  if(n<1){$('#chDay').textContent='Starts '+parse(S.start).toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+  else $('#chDay').textContent='Day '+Math.min(n,S.len)+' of '+S.len;
+  $('#total').textContent=money(t.total);
+  const parts=[];if(IMP.length)parts.push(money(t.resisted)+' from '+IMP.length+' resisted impulse'+(IMP.length>1?'s':''));if(t.green)parts.push(money(t.kept)+' kept on '+t.green+' green day'+(t.green>1?'s':''));
+  $('#totalSub').textContent=parts.length?parts.join(' · '):'Resist one impulse and watch this climb.';
+  $('#sStreak').textContent=streak();$('#sGreen').textContent=t.green;$('#sResist').textContent=IMP.length;
+  const logged=S.days[today()], waiting=n<1, over=n>S.len;
+  $('#waitCard').classList.toggle('hidden',!waiting);
+  if(waiting)$('#waitT').textContent='Your challenge starts '+parse(S.start).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  $('#checkCard').classList.toggle('hidden',!!logged||waiting||over);
+  $('#doneCard').classList.toggle('hidden',!(logged||over)||waiting);
+  if(over)$('#doneT').textContent='You finished '+S.name+': '+t.green+' green day'+(t.green===1?'':'s')+'. Start the next one in Settings.';
+  else if(logged)$('#doneT').textContent=logged==='saved'?'Green day logged. See you tomorrow.':'Logged & moving on. Tomorrow is green again.';
+  const late=new Date().getHours()>=21&&!logged&&!waiting;
+  $('#checkCard').classList.toggle('late',late);
+  $('#checkEy').textContent=late?"It's after 9 PM":'Today';
+  $('#checkQ').textContent=late?'Log today in 3 seconds. Did you stay green?':'Did you stay green today?';
+  renderGoal(t,pro);
+}
+function renderGoal(t,pro){
+  const c=$('#goalCard');
+  if(pro&&GOAL){const pct=Math.min(100,Math.round(100*t.resisted/GOAL.target));
+    c.innerHTML=`<div class="top"><div><div class="eyebrow">Savings goal</div><h2 style="margin-top:2px">${esc(GOAL.name)}</h2></div><button class="btn btn-text" style="width:auto" data-act="goal">Edit</button></div><div class="bar"><i style="width:${pct}%"></i></div><div class="num" style="color:var(--mut);font-size:15px">${money(t.resisted)} of ${money(GOAL.target)} · every resisted impulse fills it</div>`;
+  }else if(pro){c.innerHTML=`<div class="eyebrow">Savings goal</div><h2 style="margin:4px 0 12px">What is the money for?</h2><button class="btn btn-em" data-act="goal">Set a goal</button>`;}
+  else{c.innerHTML=`<div class="top"><div><div class="eyebrow">Savings goal</div><h2 style="margin-top:2px">Make every coffee you skip count</h2></div><span class="pro">PRO</span></div><p class="lead" style="font-size:15px">A Tokyo trip, an emergency fund: watch it fill each time you resist.</p><button class="btn btn-line" style="margin-top:12px" data-act="goal">Set a goal</button>`;}
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
 function logDay(spent){
-  S.days[today()]=spent?'spent':'saved';
-  store.set('state',S);show();
-  toast(spent?'LOGGED — TOMORROW IS A NEW DAY':'+$'+S.daily.toFixed(0)+' KEPT · CLEAN DAY');if(!spent&&typeof GK!=='undefined')GK.win();if(window.TBG)TBG.primary('day_logged',{clean:spent?0:1});
+  if(dayNum()<1){toast('Your challenge has not started yet.');return}
+  S.days[today()]=spent?'spent':'saved';store.set('state',S);render();
+  if(!spent){toast('+'+money(S.daily)+' kept. Green day.');if(typeof GK!=='undefined')GK.win()}
+  else toast('Logged & moving on. Tomorrow is green again.');
+  if(window.TBG)TBG.primary('day_logged',{clean:spent?0:1});
 }
-function restart(){try{localStorage.removeItem('ns_state')}catch(e){};S=null;document.getElementById('home').classList.add('hidden');document.getElementById('complete').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}
-function resetAll(){if(!confirm('Delete this challenge and start over?'))return;restart()}
-function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
-load();
+
+// ---------- the dopamine button ----------
+function openResist(){
+  if(!isPro()&&IMP.length>=FREE_LOGS){
+    if(typeof Billing!=='undefined')Billing.requirePro('vault_limit',{title:'You resisted '+money(totals().resisted)+' already',sub:'Free keeps 5 resisted impulses. Pro keeps every one, adds your yearly total and a goal that fills as you resist.'});
+    return;
+  }
+  const red=(S.red||[]);
+  sheet(`<button class="icon x" aria-label="Close" data-act="close">✕</button><h2>I resisted…</h2><p class="lead" style="font-size:15px">What did you almost buy?</p>
+  ${red.length?`<div class="chips" style="margin-top:12px">${red.map(x=>`<button class="chip" data-fill="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+  <label class="l" for="rItem">Item</label><input type="text" id="rItem" maxlength="40" placeholder="Takeout" autocomplete="off">
+  <label class="l" for="rAmt">Amount ($)</label><input type="number" id="rAmt" inputmode="decimal" min="1" max="100000" placeholder="32">
+  <div style="height:16px"></div><button class="btn btn-em" data-act="resist-save" style="min-height:56px">Add to my savings</button>`);
+  $$('[data-fill]').forEach(b=>b.onclick=()=>{$('#rItem').value=b.dataset.fill;$('#rItem').dataset.cat=b.dataset.fill;$('#rAmt').focus()});
+  setTimeout(()=>{const i=$('#rItem');i&&i.focus()},250);
+}
+function saveResist(){
+  const item=($('#rItem').value||'').trim(), amt=Math.round(parseFloat($('#rAmt').value)*100)/100;
+  if(!item){toast('Type what you almost bought.');$('#rItem').focus();return}
+  if(!(amt>0)){toast('Add the amount you kept.');$('#rAmt').focus();return}
+  const before=totals().total;
+  const cat=$('#rItem').dataset.cat&&$('#rItem').dataset.cat===item?item:((S.red||[]).find(r=>r.toLowerCase().split(/[ &]+/)[0]===item.toLowerCase().split(' ')[0])||'Other');
+  IMP.push({id:Date.now(),t:Date.now(),item,amt,cat});store.set('impulses',IMP);
+  closeSheet();setTab('today');render();
+  const after=totals().total;
+  $('#total').textContent=money(before);countUp($('#total'),before,after);
+  const h=$('#hero');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');
+  const p=document.createElement('div');p.className='plus num';p.textContent='+'+money(amt);document.body.appendChild(p);setTimeout(()=>p.remove(),1100);
+  try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+  if(window.TBG)TBG.primary('impulse_resisted',{amount_bucket:amt<10?'<10':amt<50?'10-49':amt<200?'50-199':'200+',count:IMP.length});
+  const pw=IMP.length===PAYWALL_AT&&!FL.pw3&&!isPro();
+  if(!pw&&typeof GK!=='undefined')GK.win();
+  // peak momentum: right after the 3rd resisted impulse, once, never on a cold open
+  if(pw){
+    FL.pw3=true;store.set('flags',FL);
+    setTimeout(()=>GK.offer('third_impulse',{title:money(totals().resisted)+' saved already',sub:'Keep tracking your 2027 savings goal. Pro keeps every resisted impulse, your running yearly total and a goal that fills each time you say no.'}),1300);
+  }
+}
+function countUp(el,a,b){const t0=performance.now(),D=700;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=money(a+(b-a)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+// ---------- calendar ----------
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderCal(){
+  const pro=isPro(), now=new Date();
+  if(!month){const s=parse(S.start);month=s>now?{y:s.getFullYear(),m:s.getMonth()}:{y:now.getFullYear(),m:now.getMonth()}}
+  $('#mTitle').textContent=MONTHS[month.m]+' '+month.y;
+  const first=new Date(month.y,month.m,1), days=new Date(month.y,month.m+1,0).getDate();
+  const s0=parse(S.start), s1=addDays(s0,S.len-1), tk=today();
+  let h='';['S','M','T','W','T','F','S'].forEach(x=>h+=`<div class="h">${x}</div>`);
+  for(let i=0;i<first.getDay();i++)h+='<div class="d x"></div>';
+  for(let d=1;d<=days;d++){const dt=new Date(month.y,month.m,d),k=key(dt),v=S.days[k];
+    let c='d';if(dt>=s0&&dt<=s1)c+=' in';if(v==='saved')c+=' g';else if(v==='spent')c+=' r';if(k===tk)c+=' t';
+    h+=`<div class="${c} num" aria-label="${MONTHS[month.m]} ${d}${v==='saved'?', green':v==='spent'?', slip':''}">${d}</div>`}
+  $('#cal').innerHTML=h;
+  // year view
+  const yr=s0.getFullYear(), y=$('#yearCard');
+  let mini='';for(let m=0;m<12;m++){const f=new Date(yr,m,1),n=new Date(yr,m+1,0).getDate();let g='';for(let i=0;i<f.getDay();i++)g+='<i class="x"></i>';for(let d=1;d<=n;d++){const v=S.days[key(new Date(yr,m,d))];g+=`<i class="${v==='saved'?'g':v==='spent'?'r':''}"></i>`}mini+=`<div class="mini"><b>${MONTHS[m].slice(0,3)}</b><div class="g7">${g}</div></div>`}
+  const head=`<div class="top"><div><div class="eyebrow">${yr} tracker</div><h2 style="margin-top:2px">Every month at a glance</h2></div>${pro?'':'<span class="pro">PRO</span>'}</div>`;
+  y.innerHTML=pro?head+`<div class="year">${mini}</div>`:head+`<div class="locked" style="margin-top:6px"><div class="blur"><div class="year">${mini}</div></div><div class="over"><b style="font-size:17px">See your whole ${yr}</b><button class="btn btn-em" style="width:auto;padding:0 22px" data-act="pro-year">Unlock the year view</button></div></div>`;
+}
+function moveMonth(d){if(!isPro()){Billing.requirePro('multi_month',{title:'Every month of '+parse(S.start).getFullYear(),sub:'Free shows this month. Pro shows every month of your challenge, your full-year tracker and your biggest impulse triggers.'});return}let m=month.m+d,y=month.y;if(m<0){m=11;y--}if(m>11){m=0;y++}month={y,m};renderCal()}
+
+// ---------- vault ----------
+function renderVault(){
+  const pro=isPro(), list=IMP.slice().reverse(), t=totals();
+  $('#vCount').textContent=pro?IMP.length+' total':Math.min(IMP.length,FREE_LOGS)+' of '+FREE_LOGS+' free';
+  $('#vList').innerHTML=list.length?list.map(x=>`<div class="item"><div><div class="w">${esc(x.item)}</div><div class="s">${new Date(x.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${esc(x.cat||'Other')}</div></div><div class="a num">${money(x.amt)}</div></div>`).join('')
+    :'<p class="lead" style="font-size:15px">Nothing yet. Next time you put something back, tap "I Resisted an Impulse".</p>';
+  const year=new Date().getFullYear(), all=IMP.reduce((a,x)=>a+x.amt,0), ytd=IMP.filter(x=>new Date(x.t).getFullYear()===year).reduce((a,x)=>a+x.amt,0);
+  const by={};IMP.forEach(x=>{by[x.cat||'Other']=(by[x.cat||'Other']||0)+x.amt});const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);const mx=rows.length?rows[0][1]:1;
+  const catHtml=`<div class="top"><div><div class="eyebrow">Biggest triggers</div><h2 style="margin-top:2px">${year}: ${money(ytd)} resisted</h2>${ytd<all?`<div class="num" style="color:var(--mut);font-size:14px;margin-top:2px">${money(all)} since you started</div>`:''}</div>${pro?'':'<span class="pro">PRO</span>'}</div>`+(rows.length?rows.map(([k,v])=>`<div class="cat"><div class="n"><span>${esc(k)}</span><b class="num">${money(v)}</b></div><div class="bar"><i style="width:${Math.round(100*v/mx)}%"></i></div></div>`).join(''):'<p class="lead" style="font-size:15px">Your top impulse triggers show here.</p>');
+  $('#catCard').innerHTML=pro?catHtml:`<div class="locked"><div class="blur">${catHtml}</div><div class="over"><b style="font-size:17px">Where your money tries to leak</b><button class="btn btn-em" style="width:auto;padding:0 22px" data-act="pro-cat">Unlock</button></div></div>`;
+  $('#backupCard').innerHTML=`<div class="top"><div><div class="eyebrow">Backup</div><h2 style="margin-top:2px">Your data, your file</h2></div>${pro?'':'<span class="pro">PRO</span>'}</div><div class="row" style="margin-top:12px"><button class="btn btn-line" data-act="csv">CSV</button><button class="btn btn-line" data-act="json">JSON</button></div>`;
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function backup(kind){
+  if(!isPro()){Billing.requirePro('backup');return}
+  if(kind==='csv'){const rows=[['date','item','amount_usd','category']].concat(IMP.map(x=>[new Date(x.t).toISOString().slice(0,10),x.item,x.amt,x.cat||'Other']));download('nospend-impulses.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+  else download('nospend-backup.json',JSON.stringify({app:'NoSpend',version:2,exported:new Date().toISOString(),state:S,impulses:IMP,goal:GOAL,past:store.get('past',[])},null,1),'application/json');
+  toast('Saved to your downloads.');
+}
+
+// ---------- goal (Pro) ----------
+function openGoal(){
+  if(!isPro()){Billing.requirePro('goal',{title:'Give every "no" a destination',sub:'Pro fills a goal bar each time you resist: a trip, an emergency fund, the debt you are done with.'});return}
+  sheet(`<button class="icon x" aria-label="Close" data-act="close">✕</button><h2>Savings goal</h2><label class="l" for="gName">It's for</label><input type="text" id="gName" maxlength="32" placeholder="Tokyo trip" value="${GOAL?esc(GOAL.name):''}"><label class="l" for="gAmt">Target ($)</label><input type="number" id="gAmt" inputmode="decimal" placeholder="2000" value="${GOAL?GOAL.target:''}"><div style="height:16px"></div><button class="btn btn-em" data-act="goal-save">Save goal</button>`);
+}
+function saveGoal(){const n=($('#gName').value||'').trim(),t=parseFloat($('#gAmt').value);if(!n||!(t>0)){toast('Add a name and a target.');return}GOAL={name:n,target:Math.round(t)};store.set('goal',GOAL);closeSheet();render()}
+
+// ---------- 9 PM reminder: the phone's own calendar (a web app cannot promise an exact-minute alarm) ----------
+function remind(){
+  const d=new Date();const ymd=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('NoSpend: did you stay green today?')+'&details='+encodeURIComponent('Log it in 3 seconds: https://harelos.github.io/nospend/')+'&dates='+ymd+'T210000/'+ymd+'T210500&ctz='+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||'')+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY');
+  sheet(`<button class="icon x" aria-label="Close" data-act="close">✕</button><h2>Daily 9 PM check-in</h2><p class="lead" style="font-size:15px">One reminder a day in your own calendar. Tap it, log your day, done.</p><div style="height:14px"></div><a class="btn btn-em" href="${g}" target="_blank" rel="noopener" data-act="cal-g">Add to Google Calendar</a><div style="height:8px"></div><button class="btn btn-line" data-act="cal-ics">Other calendar (.ics)</button>`);
+}
+function ics(){const d=new Date();const ymd=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  download('nospend-9pm.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NoSpend//EN','BEGIN:VEVENT','UID:nospend-9pm-'+ymd+'@nospend','DTSTAMP:'+ymd+'T000000','DTSTART:'+ymd+'T210000','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:NoSpend: did you stay green today?','DESCRIPTION:Log it in 3 seconds.','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:NoSpend check-in','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'),'text/calendar');closeSheet()}
+
+// ---------- story card (1080x1920 PNG) ----------
+async function share(){
+  const t=totals(), n=Math.max(1,Math.min(dayNum(),S.len)), c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  try{await document.fonts.load('800 100px Inter')}catch(e){}
+  const bg=x.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#0F1419');bg.addColorStop(1,'#0B1F18');x.fillStyle=bg;x.fillRect(0,0,1080,1920);
+  const glow=x.createRadialGradient(540,700,40,540,700,620);glow.addColorStop(0,'rgba(16,185,129,.22)');glow.addColorStop(1,'rgba(16,185,129,0)');x.fillStyle=glow;x.fillRect(0,0,1080,1920);
+  x.textAlign='center';x.fillStyle='#9AA7B0';x.font='600 46px Inter, sans-serif';
+  const label=dayNum()<1?'Warming up for '+cardName():'Day '+n+' of '+cardName();x.fillText(label,540,430);
+  const big=money(IMP.length?t.resisted:t.total);x.fillStyle='#34D399';x.font='800 '+(big.length>7?160:210)+'px Inter, sans-serif';x.fillText(big,540,760);
+  x.fillStyle='#EEF2F4';x.font='600 54px Inter, sans-serif';x.fillText(IMP.length?'saved from resisted impulses':'kept on green days',540,860);
+  // the last 21 days as dots
+  const days=21,sz=30,gap=14,w=days*sz+(days-1)*gap;let x0=540-w/2;
+  for(let i=days-1;i>=0;i--){const v=S.days[key(addDays(new Date(),-i))];x.fillStyle=v==='saved'?'#10B981':v==='spent'?'#E8836F':'#26323A';x.beginPath();if(x.roundRect)x.roundRect(x0,1010,sz,sz,8);else x.rect(x0,1010,sz,sz);x.fill();x0+=sz+gap}
+  x.fillStyle='#9AA7B0';x.font='500 42px Inter, sans-serif';const sk=streak(),gd=t.green;x.fillText((sk>1?sk+'-day green streak':gd?gd+' green day'+(gd>1?'s':''):'Warming up')+' · '+IMP.length+' impulse'+(IMP.length===1?'':'s')+' resisted',540,1130);
+  x.fillStyle='#EEF2F4';x.font='800 56px Inter, sans-serif';x.fillText('NoSpend',540,1480);
+  x.fillStyle='#6E7C86';x.font='500 36px Inter, sans-serif';x.fillText('No-Buy 2027 challenge · on Google Play',540,1540);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'nospend-day-'+n+'.png',{type:'image/png'});
+  if(window.TBG)TBG.track('share_card_created',{day:n});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:label+' · '+money(t.resisted)+' saved from resisted impulses'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const url=URL.createObjectURL(blob);
+  sheet(`<button class="icon x" aria-label="Close" data-act="close">✕</button><h2>Your story card</h2><img src="${url}" alt="Story card" style="width:100%;border-radius:14px;margin:12px 0;border:1px solid var(--line)"><a class="btn btn-em" href="${url}" download="nospend-day-${n}.png">Save image</a>`);
+}
+
+// ---------- settings ----------
+function settings(){
+  sheet(`<button class="icon x" aria-label="Close" data-act="close">✕</button><h2>Settings</h2>
+  <label class="l">Red List</label><p style="font-size:15px">${(S.red||[]).map(esc).join(' · ')||'None yet'}</p>
+  <label class="l">Green List</label><p style="font-size:15px">${(S.green||[]).map(esc).join(' · ')||'None yet'}</p>
+  <label class="l" for="sDaily">Daily leak estimate ($)</label><input type="number" id="sDaily" inputmode="decimal" value="${S.daily}">
+  <div style="height:12px"></div><button class="btn btn-em" data-act="set-save">Save</button>
+  <div style="height:8px"></div><button class="btn btn-line" data-act="new">Start a new challenge</button>
+  <div style="height:8px"></div><button class="btn btn-text" data-act="restore">Restore purchases</button>`);
+}
+
+// ---------- plumbing ----------
+function sheet(html){closeSheet();const o=document.createElement('div');o.className='ov';o.id='sheet';o.innerHTML='<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>';o.addEventListener('click',e=>{if(e.target===o)closeSheet()});document.body.appendChild(o)}
+function closeSheet(){const o=$('#sheet');if(o)o.remove()}
+function toast(m){$$('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+window.toast=m=>{m=String(m);toast(m.charAt(0)+m.slice(1).toLowerCase().replace(/\bpro\b/g,'Pro'))};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-tab]');if(!b)return;
+  if(b.dataset.tab)return setTab(b.dataset.tab);
+  const a=b.dataset.act;
+  ({'o-next':()=>onbStep(2),'o-back':()=>onbStep(1),'o-next2':()=>onbStep(3),'o-back2':()=>onbStep(2),
+    'red-add':()=>{const v=($('#redOwn').value||'').trim();if(!v)return;if(pick.red.length>=3){toast('Three is plenty. Tap one to swap it.');return}pick.red.push(v);$('#redOwn').value='';chips($('#redChips'),RED.concat(pick.red.filter(x=>!RED.includes(x))),pick.red,'red',3)},
+    start,resist:openResist,'resist-save':saveResist,green:()=>logDay(false),slip:()=>logDay(true),close:closeSheet,
+    share,remind,'cal-ics':ics,'cal-g':()=>{if(window.TBG)TBG.track('reminder_added',{kind:'google'});setTimeout(closeSheet,300)},
+    goal:openGoal,'goal-save':saveGoal,'m-prev':()=>moveMonth(-1),'m-next':()=>moveMonth(1),
+    'pro-year':()=>Billing.requirePro('year_view'),'pro-cat':()=>Billing.requirePro('triggers'),csv:()=>backup('csv'),json:()=>backup('json'),
+    settings,'set-save':()=>{const v=parseFloat($('#sDaily').value);if(v>0){S.daily=Math.round(v);store.set('state',S)}closeSheet();render()},
+    new:()=>{closeSheet();if(confirm('Start a new challenge? Your resisted impulses and old days are kept.'))showOnb(),onbStep(1)},
+    restore:()=>{closeSheet();Billing.restore()}})[a]?.();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#rAmt')&&document.activeElement&&['rItem','rAmt'].includes(document.activeElement.id)){e.preventDefault();saveResist()}});
+document.addEventListener('nospend-pro-changed',()=>{if(S){render();if(!$('#tab-cal').classList.contains('hidden'))renderCal();if(!$('#tab-vault').classList.contains('hidden'))renderVault()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)render()});
+
+function boot(){S=migrate();if(S)showHome();else{showOnb();onbStep(1)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+window.NS={state:()=>({S,IMP,GOAL,FL}),totals,setTab,dayNum:()=>dayNum()};
+})();
 </script>
+
 <script>
-const GK_CONFIG={app:'NoSpend',pkg:'com.tigerbrandsglobal.nospend',accent:'#3ECF8E',bg:'#101318',ink:'#EDF1F5',
-  onboard:[{h:'The leak, plugged.',p:'Takeout, impulse buys, little leaks. Every clean day adds what you would have leaked to your Money Kept counter.'},{h:'One question a day',p:'Did you spend on non-essentials today? Answer honestly. The grid fills green, the number grows.'}],askAfterWins:3};
+const GK_CONFIG={app:'NoSpend',pkg:'com.tigerbrandsglobal.nospend',accent:'#10B981',bg:'#182026',ink:'#EEF2F4',
+  onboard:[],askAfterWins:3};
 const GK={
   s:{get(k,d){try{const v=localStorage.getItem('gk_'+GK_CONFIG.app+'_'+k);return v!==null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('gk_'+GK_CONFIG.app+'_'+k,JSON.stringify(v))}catch(e){}}},
   css(){const c=GK_CONFIG;const st=document.createElement('style');
     st.textContent=`.gk-ov{position:fixed;inset:0;background:${c.bg}F2;z-index:900;display:flex;align-items:center;justify-content:center;padding:26px;backdrop-filter:blur(4px)}
-.gk-card{background:${c.bg};border:1px solid ${c.accent}66;border-radius:16px;padding:26px 22px;max-width:360px;width:100%;color:${c.ink};font-family:system-ui,sans-serif;box-shadow:0 20px 60px -20px rgba(0,0,0,.45)}
+.gk-card{background:${c.bg};border:1px solid ${c.accent}66;border-radius:16px;padding:26px 22px;max-width:360px;width:100%;color:${c.ink};font-family:Inter,system-ui,sans-serif;box-shadow:0 20px 60px -20px rgba(0,0,0,.45)}
 .gk-h{font-size:21px;font-weight:700;margin-bottom:8px;line-height:1.15}
-.gk-p{font-size:14px;line-height:1.6;opacity:.75;margin-bottom:18px}
-.gk-btn{display:block;width:100%;padding:14px;border:none;border-radius:10px;background:${c.accent};color:${c.bg};font-size:15px;font-weight:700;cursor:pointer;font-family:system-ui,sans-serif}
-.gk-ghost{background:transparent;color:${c.ink};opacity:.55;border:none;width:100%;padding:12px;font-size:13px;cursor:pointer;font-family:system-ui,sans-serif}
+.gk-p{font-size:15px;line-height:1.6;opacity:.8;margin-bottom:18px}
+.gk-btn{display:block;width:100%;padding:14px;border:none;border-radius:10px;background:${c.accent};color:${c.bg};font-size:15px;font-weight:700;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+.gk-ghost{background:transparent;color:${c.ink};opacity:.55;border:none;width:100%;padding:12px;font-size:13px;cursor:pointer;font-family:Inter,system-ui,sans-serif}
 .gk-dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
 .gk-dot{width:7px;height:7px;border-radius:50%;background:${c.ink};opacity:.25}
 .gk-dot.on{background:${c.accent};opacity:1}
 .gk-foot{text-align:center;padding:22px 0 6px;font-family:monospace;font-size:13px;letter-spacing:.08em}
 .gk-foot a{color:${c.accent};text-decoration:none;opacity:.85}`;
     document.head.appendChild(st)},
-  onboard(){if(GK.s.get('onboarded',false))return;
+  onboard(){if(!GK_CONFIG.onboard.length||GK.s.get('onboarded',false))return;
     let i=0;const ov=document.createElement('div');ov.className='gk-ov';
     const render=()=>{const step=GK_CONFIG.onboard[i];
       ov.innerHTML=`<div class="gk-card"><div class="gk-dots">${GK_CONFIG.onboard.map((_,j)=>`<div class="gk-dot ${j===i?'on':''}"></div>`).join('')}</div><div class="gk-h">${step.h}</div><div class="gk-p">${step.p}</div><button class="gk-btn" id="gk-next">${i<GK_CONFIG.onboard.length-1?'Next':"Let's go"}</button></div>`;
@@ -219,7 +530,7 @@ const GK={
   footer(){const f=document.createElement('div');f.className='gk-foot';
     f.innerHTML=`<a href="#" onclick="GK.feedback();return false">FEEDBACK & IDEAS → SUPPORT@TIGERBRANDSGLOBAL.COM</a>`;
     (document.querySelector('.wrap')||document.body).appendChild(f)},
-  offer(){},
+  offer(t,copy){if(typeof Billing!=='undefined')Billing.openPaywall(t||'offer',copy)},
   init(){GK.css();GK.footer();GK.onboard()}
 };
 GK.init();
