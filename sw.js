@@ -1,12 +1,12 @@
-// NoSpend service worker v2 (19.12.2026).
-// - Its own cache name (nospend-v3): several TBG apps share one origin (harelos.github.io),
+// NoSpend service worker v3 (23.12.2026, clearer trial, purchase confirmation).
+// - Its own cache name (nospend-v4): several TBG apps share one origin (harelos.github.io),
 //   so this worker never touches another app's cache.
 // - Network first for this app's own files, the cached copy only when offline: an update
 //   reaches existing installs on the next open (the v1 worker served its first copy forever).
 // - On activate: deletes this app's older caches, removes this app's files from the legacy
 //   shared cache (v1), then takes control of open pages (clients.claim).
 // - Never touches localStorage: saved data is not in caches.
-const NAME = 'nospend-v3';
+const NAME = 'nospend-v4';
 const PREFIX = 'nospend-';
 const LEGACY = ["v1"];
 const SCOPE = new URL(self.registration.scope).pathname;
