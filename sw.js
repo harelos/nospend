@@ -6,11 +6,11 @@
 // - On activate: deletes this app's older caches, removes this app's files from the legacy
 //   shared cache (v1), then takes control of open pages (clients.claim).
 // - Never touches localStorage: saved data is not in caches.
-const NAME = 'nospend-v4';
+const NAME = 'nospend-v5';
 const PREFIX = 'nospend-';
 const LEGACY = ["v1"];
 const SCOPE = new URL(self.registration.scope).pathname;
-const CORE = ['./', './index.html', './manifest.json', './billing.js', './tbg.js', './icon-512.png', './fonts/inter-latin.woff2'];
+const CORE = ['./', './index.html', './manifest.json', './billing.js', './count.js', './tbg.js', './icon-512.png', './fonts/inter-latin.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(NAME).then((c) => c.addAll(CORE)).catch(() => {}));
